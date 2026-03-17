@@ -13,6 +13,9 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["'Open Sans'", "system-ui", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -22,6 +25,8 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          dark: "hsl(var(--primary-dark))",
+          light: "hsl(var(--primary-light))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -70,9 +75,10 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        soft: "0 2px 4px hsl(220 30% 15% / 0.05)",
-        elevated: "0 12px 24px -6px hsl(220 30% 15% / 0.12)",
-        card: "0 1px 3px hsl(220 30% 15% / 0.06), 0 6px 16px -4px hsl(220 30% 15% / 0.08)",
+        soft: "0 2px 8px hsl(220 30% 15% / 0.06)",
+        elevated: "0 8px 30px hsl(220 30% 15% / 0.12)",
+        card: "0 1px 4px hsl(220 30% 15% / 0.08), 0 4px 12px -2px hsl(220 30% 15% / 0.06)",
+        mmt: "0 1px 6px hsl(220 30% 15% / 0.1)",
       },
       keyframes: {
         "accordion-down": {
@@ -87,11 +93,16 @@ export default {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(20px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
+        "slide-up": "slide-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
       },
     },
   },

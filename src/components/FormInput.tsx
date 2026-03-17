@@ -14,7 +14,7 @@ const FormInput = ({ label, type = "text", placeholder, value, onChange, id }: F
   const inputId = id || label.toLowerCase().replace(/\s+/g, "-");
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={inputId} className="text-sm font-medium text-foreground">
+      <Label htmlFor={inputId} className="text-sm font-semibold text-foreground">
         {label}
       </Label>
       <Input
@@ -23,7 +23,7 @@ const FormInput = ({ label, type = "text", placeholder, value, onChange, id }: F
         placeholder={placeholder}
         value={value}
         onChange={onChange}
-        className="h-11 bg-background border-border focus:ring-2 focus:ring-ring/20"
+        className="h-11 bg-background border-border focus:ring-2 focus:ring-primary/20 focus:border-primary"
       />
     </div>
   );

@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Bus, Route, BookOpen, Plus } from "lucide-react";
 
 const cities = ["Chennai", "Bangalore", "Coimbatore", "Madurai", "Salem", "Trichy", "Pollachi"];
 
@@ -31,128 +32,155 @@ const AdminPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container mx-auto px-4 py-8 max-w-4xl">
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
-          <h1 className="text-2xl font-bold text-foreground">Admin Dashboard</h1>
 
-          <Tabs defaultValue="buses" className="space-y-6">
-            <TabsList className="bg-secondary">
-              <TabsTrigger value="buses">Manage Buses</TabsTrigger>
-              <TabsTrigger value="routes">Add Route</TabsTrigger>
-              <TabsTrigger value="bookings">All Bookings</TabsTrigger>
-            </TabsList>
+      {/* Admin header */}
+      <div className="mmt-gradient py-6 px-4">
+        <div className="container mx-auto max-w-5xl">
+          <h1 className="text-xl font-extrabold text-primary-foreground">Admin Dashboard</h1>
+          <p className="text-xs text-primary-foreground/60 font-medium mt-1">Manage buses, routes, and bookings</p>
+        </div>
+      </div>
 
-            {/* Add Bus */}
-            <TabsContent value="buses" className="space-y-6">
-              <div className="bg-card rounded-xl border border-border shadow-card p-6 space-y-4">
-                <h2 className="font-semibold text-foreground">Add New Bus</h2>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <FormInput label="Bus Name" placeholder="Enter bus name" value={busName} onChange={(e) => setBusName(e.target.value)} />
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-foreground">Bus Type</label>
-                    <Select value={busType} onValueChange={setBusType}>
-                      <SelectTrigger className="h-11"><SelectValue placeholder="Select type" /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="ac-sleeper">AC Sleeper</SelectItem>
-                        <SelectItem value="ac-seater">AC Seater</SelectItem>
-                        <SelectItem value="non-ac">Non-AC</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+      <main className="container mx-auto px-4 py-6 max-w-5xl">
+        <Tabs defaultValue="buses" className="space-y-6">
+          <TabsList className="bg-card border border-border shadow-mmt">
+            <TabsTrigger value="buses" className="gap-2 font-semibold text-xs">
+              <Bus className="w-3.5 h-3.5" /> Buses
+            </TabsTrigger>
+            <TabsTrigger value="routes" className="gap-2 font-semibold text-xs">
+              <Route className="w-3.5 h-3.5" /> Routes
+            </TabsTrigger>
+            <TabsTrigger value="bookings" className="gap-2 font-semibold text-xs">
+              <BookOpen className="w-3.5 h-3.5" /> Bookings
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Add Bus */}
+          <TabsContent value="buses" className="space-y-6">
+            <div className="bg-card rounded-lg border border-border shadow-mmt p-6 space-y-4">
+              <div className="flex items-center gap-2">
+                <Plus className="w-4 h-4 text-primary" />
+                <h2 className="font-bold text-foreground">Add New Bus</h2>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <FormInput label="Bus Name" placeholder="Enter operator name" value={busName} onChange={(e) => setBusName(e.target.value)} />
+                <div className="space-y-1.5">
+                  <label className="text-sm font-semibold text-foreground">Bus Type</label>
+                  <Select value={busType} onValueChange={setBusType}>
+                    <SelectTrigger className="h-11"><SelectValue placeholder="Select type" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="ac-sleeper">AC Sleeper</SelectItem>
+                      <SelectItem value="ac-seater">AC Seater</SelectItem>
+                      <SelectItem value="non-ac">Non-AC</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
-                <Button className="font-semibold">Add Bus</Button>
               </div>
+              <Button className="font-bold bg-primary text-primary-foreground hover:bg-primary-dark">
+                <Plus className="w-4 h-4 mr-1" /> Add Bus
+              </Button>
+            </div>
 
-              {/* Existing buses table */}
-              <div className="bg-card rounded-xl border border-border shadow-card overflow-hidden">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Bus Name</TableHead>
-                      <TableHead>Type</TableHead>
-                      <TableHead>Route</TableHead>
-                      <TableHead className="text-right">Seats</TableHead>
+            <div className="bg-card rounded-lg border border-border shadow-mmt overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-secondary/50">
+                    <TableHead className="font-bold">Bus Name</TableHead>
+                    <TableHead className="font-bold">Type</TableHead>
+                    <TableHead className="font-bold">Route</TableHead>
+                    <TableHead className="text-right font-bold">Seats</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {existingBuses.map((bus) => (
+                    <TableRow key={bus.id} className="hover:bg-secondary/30">
+                      <TableCell className="font-semibold">{bus.name}</TableCell>
+                      <TableCell><Badge variant="outline" className="font-semibold text-[10px]">{bus.type}</Badge></TableCell>
+                      <TableCell className="text-muted-foreground">{bus.route}</TableCell>
+                      <TableCell className="text-right font-mono-data font-bold">{bus.seats}</TableCell>
                     </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {existingBuses.map((bus) => (
-                      <TableRow key={bus.id}>
-                        <TableCell className="font-medium">{bus.name}</TableCell>
-                        <TableCell><Badge variant="secondary">{bus.type}</Badge></TableCell>
-                        <TableCell className="text-muted-foreground">{bus.route}</TableCell>
-                        <TableCell className="text-right font-mono-data">{bus.seats}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </TabsContent>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </TabsContent>
 
-            {/* Add Route */}
-            <TabsContent value="routes">
-              <div className="bg-card rounded-xl border border-border shadow-card p-6 space-y-4">
-                <h2 className="font-semibold text-foreground">Add New Route</h2>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-foreground">From</label>
-                    <Select value={routeFrom} onValueChange={setRouteFrom}>
-                      <SelectTrigger className="h-11"><SelectValue placeholder="Origin city" /></SelectTrigger>
-                      <SelectContent>
-                        {cities.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-foreground">To</label>
-                    <Select value={routeTo} onValueChange={setRouteTo}>
-                      <SelectTrigger className="h-11"><SelectValue placeholder="Destination city" /></SelectTrigger>
-                      <SelectContent>
-                        {cities.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                  </div>
+          {/* Add Route */}
+          <TabsContent value="routes">
+            <div className="bg-card rounded-lg border border-border shadow-mmt p-6 space-y-4">
+              <div className="flex items-center gap-2">
+                <Plus className="w-4 h-4 text-primary" />
+                <h2 className="font-bold text-foreground">Add New Route</h2>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-sm font-semibold text-foreground">From</label>
+                  <Select value={routeFrom} onValueChange={setRouteFrom}>
+                    <SelectTrigger className="h-11"><SelectValue placeholder="Origin city" /></SelectTrigger>
+                    <SelectContent>
+                      {cities.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
                 </div>
-                <Button className="font-semibold">Add Route</Button>
+                <div className="space-y-1.5">
+                  <label className="text-sm font-semibold text-foreground">To</label>
+                  <Select value={routeTo} onValueChange={setRouteTo}>
+                    <SelectTrigger className="h-11"><SelectValue placeholder="Destination city" /></SelectTrigger>
+                    <SelectContent>
+                      {cities.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
-            </TabsContent>
+              <Button className="font-bold bg-primary text-primary-foreground hover:bg-primary-dark">
+                <Plus className="w-4 h-4 mr-1" /> Add Route
+              </Button>
+            </div>
+          </TabsContent>
 
-            {/* All Bookings */}
-            <TabsContent value="bookings">
-              <div className="bg-card rounded-xl border border-border shadow-card overflow-hidden">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>ID</TableHead>
-                      <TableHead>User</TableHead>
-                      <TableHead>Bus</TableHead>
-                      <TableHead>Route</TableHead>
-                      <TableHead>Seats</TableHead>
-                      <TableHead>Date</TableHead>
-                      <TableHead>Status</TableHead>
+          {/* All Bookings */}
+          <TabsContent value="bookings">
+            <div className="bg-card rounded-lg border border-border shadow-mmt overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-secondary/50">
+                    <TableHead className="font-bold">ID</TableHead>
+                    <TableHead className="font-bold">User</TableHead>
+                    <TableHead className="font-bold">Bus</TableHead>
+                    <TableHead className="font-bold">Route</TableHead>
+                    <TableHead className="font-bold">Seats</TableHead>
+                    <TableHead className="font-bold">Date</TableHead>
+                    <TableHead className="font-bold">Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {allBookings.map((b) => (
+                    <TableRow key={b.id} className="hover:bg-secondary/30">
+                      <TableCell className="font-mono-data text-xs font-bold">{b.id}</TableCell>
+                      <TableCell className="font-semibold">{b.user}</TableCell>
+                      <TableCell>{b.bus}</TableCell>
+                      <TableCell className="text-muted-foreground">{b.route}</TableCell>
+                      <TableCell className="font-mono-data">{b.seats}</TableCell>
+                      <TableCell className="font-mono-data">{b.date}</TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="outline"
+                          className={`font-bold text-[10px] ${
+                            b.status === "confirmed"
+                              ? "bg-success/10 text-success border-success/30"
+                              : "bg-muted text-muted-foreground"
+                          }`}
+                        >
+                          {b.status}
+                        </Badge>
+                      </TableCell>
                     </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {allBookings.map((b) => (
-                      <TableRow key={b.id}>
-                        <TableCell className="font-mono-data text-xs">{b.id}</TableCell>
-                        <TableCell className="font-medium">{b.user}</TableCell>
-                        <TableCell>{b.bus}</TableCell>
-                        <TableCell className="text-muted-foreground">{b.route}</TableCell>
-                        <TableCell className="font-mono-data">{b.seats}</TableCell>
-                        <TableCell className="font-mono-data">{b.date}</TableCell>
-                        <TableCell>
-                          <Badge variant={b.status === "confirmed" ? "default" : "secondary"}>
-                            {b.status}
-                          </Badge>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </motion.div>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );

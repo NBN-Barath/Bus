@@ -1,11 +1,21 @@
 import { Link, useLocation } from "react-router-dom";
-import { Bus, User, LayoutDashboard, LogOut, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { Bus, User, LayoutDashboard, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/AuthContext";
 
 const Navbar = () => {
   const location = useLocation();
-  const [isLoggedIn] = useState(true);
+  const { isAuthenticated, role, logout } = useAuth();
+
+  const isLoggedIn = isAuthenticated;
+  const showAdminButton = location.pathname !== "/" && role === "admin";
+
+  const dashboardPath =
+    role === "admin"
+      ? "/admin-dashboard"
+      : role === "agency"
+        ? "/agency-dashboard"
+        : "/passenger-dashboard";
 
   return (
     <nav className="sticky top-0 z-50 mmt-gradient shadow-md">
@@ -27,7 +37,7 @@ const Navbar = () => {
         <div className="flex items-center gap-1">
           {isLoggedIn ? (
             <>
-              <Link to="/dashboard">
+              <Link to={dashboardPath}>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -37,26 +47,28 @@ const Navbar = () => {
                   <span className="hidden sm:inline text-xs font-semibold">My Trips</span>
                 </Button>
               </Link>
-              <Link to="/admin">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="gap-2 text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
-                >
-                  <LayoutDashboard className="w-4 h-4" />
-                  <span className="hidden sm:inline text-xs font-semibold">Admin</span>
-                </Button>
-              </Link>
-              <Link to="/login">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="gap-2 text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span className="hidden sm:inline text-xs font-semibold">Logout</span>
-                </Button>
-              </Link>
+              {showAdminButton && (
+                <Link to="/admin-dashboard">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="gap-2 text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  >
+                    <LayoutDashboard className="w-4 h-4" />
+                    <span className="hidden sm:inline text-xs font-semibold">Admin</span>
+                  </Button>
+                </Link>
+              )}
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={logout}
+                className="gap-2 text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="hidden sm:inline text-xs font-semibold">Logout</span>
+              </Button>
             </>
           ) : (
             <Link to="/login">

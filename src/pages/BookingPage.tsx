@@ -4,6 +4,8 @@ import { CheckCircle, ArrowRight, Download, Share2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { PassengerManager } from "@/components/PassengerManager";
+import { RatingsReviews } from "@/components/RatingsReviews";
 
 const BookingPage = () => {
   const navigate = useNavigate();
@@ -15,7 +17,7 @@ const BookingPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container mx-auto px-4 py-12 max-w-md">
+      <main className="container mx-auto px-4 py-12 max-w-3xl space-y-8">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -86,6 +88,32 @@ const BookingPage = () => {
               </Button>
             </div>
           </div>
+        </motion.div>
+
+        {/* Passenger Manager */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
+          <PassengerManager
+            onPassengerSelect={(p) => console.log("Passenger selected:", p)}
+            onSavePassenger={(p) => console.log("Passenger saved:", p)}
+            onDeletePassenger={(id) => console.log("Passenger deleted:", id)}
+          />
+        </motion.div>
+
+        {/* Ratings & Reviews */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+        >
+          <RatingsReviews
+            busId="BUS-001"
+            busName="KPN Travels - AC Sleeper"
+            onSubmitRating={(rating) => console.log("Rating submitted:", rating)}
+          />
         </motion.div>
       </main>
     </div>

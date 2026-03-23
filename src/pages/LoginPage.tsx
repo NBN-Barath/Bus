@@ -1,12 +1,55 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Bus, Mail, Lock } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import { Bus, AlertCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import FormInput from "@/components/FormInput";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const LoginPage = () => {
+  const navigate = useNavigate();
+  const { login, isLoading, role } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    const cleanEmail = email.trim();
+    const cleanPassword = password.trim();
+
+    if (!cleanEmail || !cleanPassword) {
+      setError("Please enter both email and password");
+      return;
+    }
+
+    const result = await login(cleanEmail, cleanPassword);
+
+    if (!result || !result.success) {
+      setError(
+        result?.error ||
+          "Login failed. Check your email/password and verify email if your account is new."
+      );
+      return;
+    }
+
+    // Redirect based on role - will be handled by useAuth hook
+    setTimeout(() => {
+      switch (result.profile?.role) {
+        case 'admin':
+          navigate('/admin-dashboard');
+          break;
+        case 'agency':
+          navigate('/agency-dashboard');
+          break;
+        default:
+          navigate('/home');
+      }
+    }, 500);
+  };
 
   return (
     <div className="min-h-screen flex">
@@ -45,29 +88,78 @@ const LoginPage = () => {
 
           <div className="space-y-1">
             <h1 className="text-2xl font-extrabold text-foreground">Welcome Back</h1>
-            <p className="text-sm text-muted-foreground">Sign in to access your bookings</p>
+            <p className="text-sm text-muted-foreground">Sign in to access your bookings and account</p>
           </div>
 
-          <div className="bg-card rounded-lg border border-border shadow-mmt p-6 space-y-5">
-            <FormInput label="Email Address" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <FormInput label="Password" type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <form onSubmit={handleSubmit} className="bg-card rounded-lg border border-border shadow-mmt p-6 space-y-5">
+            {error && (
+              <div className="flex gap-2 p-3 rounded-lg bg-red-50 border border-red-200">
+                <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                <p className="text-sm text-red-800">{error}</p>
+              </div>
+            )}
+
+            <div className="space-y-2">
+              <Label htmlFor="email">Email Address</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+
             <div className="flex items-center justify-between text-xs">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" className="w-3.5 h-3.5 rounded border-border text-primary" />
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-3.5 h-3.5 rounded border-border text-primary"
+                />
                 <span className="text-muted-foreground">Remember me</span>
               </label>
-              <button className="text-primary font-semibold hover:underline">Forgot password?</button>
+              <button
+                type="button"
+                onClick={() => navigate('/forgot-password')}
+                className="text-primary font-semibold hover:underline"
+              >
+                Forgot password?
+              </button>
             </div>
-            <Button className="w-full h-11 font-bold uppercase tracking-wide bg-primary text-primary-foreground hover:bg-primary-dark" onClick={() => window.location.href = "/search"}>
-              Login
+
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="w-full h-11 font-bold uppercase tracking-wide bg-primary text-primary-foreground hover:bg-primary-dark gap-2"
+            >
+              {isLoading ? 'Logging In...' : 'Login'}
+              {!isLoading && <ArrowRight className="w-4 h-4" />}
             </Button>
-          </div>
+          </form>
 
           <p className="text-center text-sm text-muted-foreground">
             New to BusGo?{" "}
-            <Link to="/register" className="text-primary font-bold hover:underline">
+            <button
+              onClick={() => navigate('/register')}
+              className="text-primary font-bold hover:underline"
+            >
               Create an Account
-            </Link>
+            </button>
           </p>
         </div>
       </div>

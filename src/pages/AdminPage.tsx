@@ -7,7 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Bus, Route, BookOpen, Plus } from "lucide-react";
+import { Bus, Route, BookOpen, Plus, BarChart3 } from "lucide-react";
+import { AdminAnalyticsDashboard } from "@/components/AdminAnalyticsDashboard";
 
 const cities = ["Chennai", "Bangalore", "Coimbatore", "Madurai", "Salem", "Trichy", "Pollachi"];
 
@@ -52,6 +53,9 @@ const AdminPage = () => {
             </TabsTrigger>
             <TabsTrigger value="bookings" className="gap-2 font-semibold text-xs">
               <BookOpen className="w-3.5 h-3.5" /> Bookings
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="gap-2 font-semibold text-xs">
+              <BarChart3 className="w-3.5 h-3.5" /> Analytics
             </TabsTrigger>
           </TabsList>
 
@@ -179,6 +183,11 @@ const AdminPage = () => {
                 </TableBody>
               </Table>
             </div>
+          </TabsContent>
+
+          {/* Analytics Dashboard */}
+          <TabsContent value="analytics">
+            <AdminAnalyticsDashboard />
           </TabsContent>
         </Tabs>
       </main>

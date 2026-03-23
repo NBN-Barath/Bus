@@ -18,21 +18,21 @@ const multiRoutes = [
   {
     segments: [
       { busName: "KPN Travels", from: "Chennai", to: "Salem", departure: "18:00", arrival: "23:00" },
-      { busName: "SRS Travels", from: "Salem", to: "Pollachi", departure: "00:15", arrival: "03:30" },
+      { busName: "SRS Travels", from: "Salem", to: "Bangalore", departure: "00:15", arrival: "04:30" },
     ],
     transferCity: "Salem",
     layover: "1h 15m",
-    totalTime: "9h 30m",
+    totalTime: "10h 30m",
     totalPrice: 720,
   },
   {
     segments: [
       { busName: "Parveen Travels", from: "Chennai", to: "Trichy", departure: "19:00", arrival: "00:30" },
-      { busName: "Greenline Travels", from: "Trichy", to: "Pollachi", departure: "02:00", arrival: "05:00" },
+      { busName: "Greenline Travels", from: "Trichy", to: "Bangalore", departure: "02:00", arrival: "06:00" },
     ],
     transferCity: "Trichy",
     layover: "1h 30m",
-    totalTime: "10h",
+    totalTime: "11h",
     totalPrice: 680,
   },
 ];
